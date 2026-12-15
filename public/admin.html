@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin | SinhalaTunes</title><link rel="stylesheet" href="/assets/style.css"></head>
+<body><header><div class="wrap"><h1>🔐 SinhalaTunes Admin</h1><p>ඔබේ අවසර ඇති ගීත පමණක් Upload කරන්න.</p></div></header>
+<main class="wrap admin">
+<section class="panel"><h2>Admin Login</h2><input id="password" type="password" placeholder="Admin password"><button id="login">Login</button><p id="loginMsg"></p></section>
+<section class="panel" id="uploadPanel" hidden><h2>ගීතයක් Upload කරන්න</h2><input id="title" placeholder="ගීතයේ නම"><input id="artist" placeholder="ගායකයා"><input id="audio" type="file" accept="audio/*"><button id="upload">Upload Song</button><p id="uploadMsg"></p><h2>දැනට ඇති ගීත</h2><div id="adminSongs"></div></section>
+</main><script src="/assets/admin.js"></script></body></html>

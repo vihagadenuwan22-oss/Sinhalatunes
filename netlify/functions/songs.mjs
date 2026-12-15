@@ -1,0 +1,2 @@
+import { getStore } from '@netlify/blobs';
+export default async () => { try { const store=getStore('songs'); const {blobs}=await store.list(); const songs=[]; for(const b of blobs){if(b.key.startsWith('meta:')){const s=await store.get(b.key,{type:'json'});if(s)songs.push(s)}} songs.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)); return new Response(JSON.stringify({songs}),{headers:{'Content-Type':'application/json'}})}catch(e){return Response.json({songs:[]})} };

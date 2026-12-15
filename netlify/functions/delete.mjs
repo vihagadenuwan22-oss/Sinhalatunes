@@ -1,0 +1,2 @@
+import {getStore} from '@netlify/blobs';import {authorized} from './auth.mjs';
+export default async req=>{if(req.method!=='DELETE')return new Response('Method not allowed',{status:405});if(!authorized(req))return Response.json({error:'Unauthorized'},{status:401});const id=new URL(req.url).searchParams.get('id');if(!id)return Response.json({error:'Missing id'},{status:400});const s=getStore('songs');await s.delete(id);await s.delete('meta:'+id);return Response.json({ok:true})};

@@ -1,0 +1,2 @@
+import crypto from 'node:crypto';
+export function authorized(req){const got=(req.headers.get('authorization')||'').replace(/^Bearer /,'');const secret=process.env.ADMIN_TOKEN_SECRET||'';if(!secret||!got)return false;const expected=crypto.createHmac('sha256',secret).update('sinhalatunes-admin').digest('hex');return got.length===expected.length&&crypto.timingSafeEqual(Buffer.from(got),Buffer.from(expected))}

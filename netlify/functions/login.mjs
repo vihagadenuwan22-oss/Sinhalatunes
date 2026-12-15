@@ -1,0 +1,2 @@
+import crypto from 'node:crypto';
+export default async req=>{if(req.method!=='POST')return new Response('Method not allowed',{status:405});const {password}=await req.json();if(!process.env.ADMIN_PASSWORD||password!==process.env.ADMIN_PASSWORD)return Response.json({error:'වැරදි password එකක්.'},{status:401});const token=crypto.createHmac('sha256',process.env.ADMIN_TOKEN_SECRET||'').update('sinhalatunes-admin').digest('hex');return Response.json({token})};
